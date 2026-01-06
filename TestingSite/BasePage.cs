@@ -1,0 +1,15 @@
+﻿using OpenQA.Selenium;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PageObjects
+{
+    public class BasePage
+    {
+        protected static IWebDriver driver;
+        public BasePage(IWebDriver webDriver) { driver = webDriver; }
+        private IWebElement header => driver.FindElement(By.TagName("h1"));
+        public string GetHeaderText() => header.Text;
+    }
+}
